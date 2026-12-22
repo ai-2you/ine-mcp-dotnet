@@ -3,7 +3,7 @@
 <a href="https://github.com/ai-2you/ine-mcp-dotnet/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/ai-2you/ine-mcp-dotnet/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 
-Servidor <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">MCP</a> en .NET para consultar las estadísticas oficiales de España. Conecta un asistente (Claude, Codex, Copilot en VS Code…) con la API pública del Instituto Nacional de Estadística (INE): preguntas en lenguaje natural y recibes las cifras publicadas, con su periodo y el enlace a la tabla de origen.
+Servidor <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">MCP</a> en .NET para consultar las estadísticas oficiales de España. Conecta un asistente (Claude, Codex, Copilot en VS Code, OpenClaw, Hermes, OpenCode…) con la API pública del Instituto Nacional de Estadística (INE): preguntas en lenguaje natural y recibes las cifras publicadas, con su periodo y el enlace a la tabla de origen.
 
 *Unofficial .NET MCP server for Spain's National Statistics Institute (INE). Five read-only tools over the INE public API, `stdio` and Streamable HTTP, Docker image and Azure Container Apps template. Documentation is in Spanish.*
 
@@ -74,7 +74,7 @@ La demo es solo para uso local. No la publiques en Internet: cualquiera que la a
 
 ## Conectar tu cliente
 
-Sustituye `/ruta/a` por la ruta absoluta del repositorio. En Windows sirve con barras normales: `C:/proyectos/ine-mcp-dotnet/publish/IneMcpServer.dll`. Apunta al archivo publicado y no uses `dotnet run`, que puede escribir mensajes de compilación en el canal del protocolo.
+Sustituye `/ruta/a` por la ruta absoluta del repositorio. En Windows sirve con barras normales: `C:/proyectos/ine-mcp-dotnet/publish/IneMcpServer.dll`. El comando es el mismo en todos los clientes; cambian el archivo y el formato. Apunta al archivo publicado y no uses `dotnet run`, que puede escribir mensajes de compilación en el canal del protocolo.
 
 **Claude Code**
 
@@ -117,11 +117,62 @@ args = ["/ruta/a/ine-mcp-dotnet/publish/IneMcpServer.dll"]
 }
 ```
 
-Si lo tienes en marcha por HTTP, usa la URL. En Claude Code, por ejemplo:
+**<a href="https://docs.openclaw.ai/tools/mcp" target="_blank" rel="noopener noreferrer">OpenClaw</a>**:
 
 ```bash
-claude mcp add --transport http ine http://localhost:8080/mcp
+openclaw mcp add ine --command dotnet --arg /ruta/a/ine-mcp-dotnet/publish/IneMcpServer.dll
 ```
+
+Queda guardado en `~/.openclaw/openclaw.json`, dentro de `mcp.servers`. Compruébalo con el Gateway parado:
+
+```bash
+openclaw mcp doctor ine --probe
+```
+
+**<a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp" target="_blank" rel="noopener noreferrer">Hermes Agent</a>**, en `~/.hermes/config.yaml`:
+
+```yaml
+mcp_servers:
+  ine:
+    command: "dotnet"
+    args: ["/ruta/a/ine-mcp-dotnet/publish/IneMcpServer.dll"]
+```
+
+Compruébalo y abre una sesión nueva. Si instalaste Hermes con `pip`, necesitas el paquete `hermes-agent[mcp]`:
+
+```bash
+hermes mcp test ine
+```
+
+**<a href="https://opencode.ai/docs/mcp-servers" target="_blank" rel="noopener noreferrer">OpenCode</a>** 1.x, en el `opencode.json` de tu proyecto:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "ine": {
+      "type": "local",
+      "command": ["dotnet", "/ruta/a/ine-mcp-dotnet/publish/IneMcpServer.dll"],
+      "enabled": true
+    }
+  }
+}
+```
+
+En OpenCode 2 los servidores van un nivel más adentro, en `mcp.servers`, y no se usa `enabled`.
+
+### Por HTTP
+
+Si lo tienes en marcha por HTTP, usa la URL en lugar del comando:
+
+| Cliente | Configuración |
+| --- | --- |
+| Claude Code | `claude mcp add --transport http ine http://localhost:8080/mcp` |
+| OpenClaw | `openclaw mcp add ine --url http://localhost:8080/mcp --transport streamable-http` |
+| Hermes Agent | `url: "http://localhost:8080/mcp"` en lugar de `command` y `args` |
+| OpenCode | `"type": "remote"` y `"url": "http://localhost:8080/mcp"` en lugar de `command` |
+
+En OpenClaw no omitas `--transport streamable-http`: sin él usa SSE, que este servidor no ofrece.
 
 ## Herramientas
 
@@ -284,6 +335,49 @@ bearer_token_env_var = "INE_MCP_TOKEN"
       "type": "http",
       "url": "https://<tu-aplicación>/mcp",
       "headers": { "Authorization": "Bearer ${input:token}" }
+    }
+  }
+}
+```
+
+**OpenClaw**, **Hermes** y **OpenCode** leen el token de la variable `INE_MCP_TOKEN`, que también hay que renovar cuando caduque.
+
+OpenClaw, en `~/.openclaw/openclaw.json`:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "ine": {
+        "url": "https://<tu-aplicación>/mcp",
+        "transport": "streamable-http",
+        "headers": { "Authorization": "Bearer ${INE_MCP_TOKEN}" }
+      }
+    }
+  }
+}
+```
+
+Hermes, en `~/.hermes/config.yaml`, con la variable en `~/.hermes/.env`:
+
+```yaml
+mcp_servers:
+  ine:
+    url: "https://<tu-aplicación>/mcp"
+    headers:
+      Authorization: "Bearer ${INE_MCP_TOKEN}"
+```
+
+OpenCode 1.x, en `opencode.json`:
+
+```json
+{
+  "mcp": {
+    "ine": {
+      "type": "remote",
+      "url": "https://<tu-aplicación>/mcp",
+      "oauth": false,
+      "headers": { "Authorization": "Bearer {env:INE_MCP_TOKEN}" }
     }
   }
 }

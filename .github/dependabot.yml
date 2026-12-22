@@ -11,3 +11,7 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: monthly }
+    # El cambio de versión de .NET se hace a la vez en el proyecto y en las dos imágenes.
+    ignore:
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]

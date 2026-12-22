@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/demo/">
+    <Project Path="demo/IneMcpDemo/IneMcpDemo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/IneMcpServer/IneMcpServer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IneMcpServer.Tests/IneMcpServer.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · INE MCP para .NET</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>INE MCP para .NET</h1>
+    <p id="status">Conectando con el servidor MCP…</p>
+  </div>
+  <nav aria-label="Vistas">
+    <button type="button" data-view="chat" aria-pressed="true">Chat</button>
+    <button type="button" data-view="explorer" aria-pressed="false">Herramientas</button>
+  </nav>
+</header>
+
+<main id="chat">
+  <div id="messages" role="log" aria-live="polite">
+    <section id="welcome">
+      <h2>Pregunta por cualquier estadística oficial de España</h2>
+      <p>Claude busca la respuesta con las herramientas del servidor. Cada consulta al INE queda a la vista: ábrela para ver qué se ha pedido y qué ha llegado.</p>
+      <ul id="examples">
+        <li><button type="button">Dame las últimas cuatro tasas trimestrales de paro de los hombres en Murcia</button></li>
+        <li><button type="button">¿Cuál fue la evolución del IPC en Madrid durante el último año?</button></li>
+        <li><button type="button">¿Qué tablas de la EPA desglosan el paro por edad y sexo?</button></li>
+      </ul>
+    </section>
+  </div>
+  <form id="composer">
+    <label for="question" class="hidden">Tu pregunta</label>
+    <textarea id="question" rows="1" placeholder="Escribe tu pregunta" required></textarea>
+    <button type="submit">Preguntar</button>
+  </form>
+  <p class="note">Demo no oficial, sin relación con el INE. Contrasta las cifras con la tabla enlazada.</p>
+</main>
+
+<main id="explorer" hidden>
+  <p>Llama a las herramientas directamente, sin Claude ni clave de API. Los resultados de cada paso contienen los identificadores del siguiente.</p>
+  <div id="picker" role="group" aria-label="Herramienta"></div>
+  <form id="call"></form>
+  <pre id="output" tabindex="0" aria-live="polite" hidden></pre>
+</main>
+
+<script src="demo.js"></script>
+</body>
+</html>

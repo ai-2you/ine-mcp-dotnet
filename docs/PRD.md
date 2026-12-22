@@ -8,7 +8,7 @@ La versión 1 describía lo que se quería construir. Esta corrige lo que no coi
 
 Un servidor MCP en .NET permite que un asistente responda en lenguaje natural con estadísticas oficiales de España, consultadas en el momento a la API pública del INE. Cada cifra llega con su tabla de origen, los filtros aplicados y el periodo.
 
-Es un proyecto **no oficial**. Toma como referencia funcional el servidor oficial [es-ine/mcp](https://github.com/es-ine/mcp), escrito en Python: mismas cinco herramientas y mismo recorrido, con código propio.
+Es un proyecto **no oficial**. Toma como referencia funcional el servidor oficial <a href="https://github.com/es-ine/mcp" target="_blank" rel="noopener noreferrer">es-ine/mcp</a>, escrito en Python: mismas cinco herramientas y mismo recorrido, con código propio.
 
 ### Por qué hacerlo si ya existe el oficial
 
@@ -86,7 +86,7 @@ El contrato completo está en [herramientas.md](herramientas.md).
 
 - **F18.** Toda respuesta de datos incluye instituto, API, ID y URL pública de la tabla, filtros enviados y periodo pedido.
 - **F19.** Incluye también la operación, el nombre de la tabla y su última actualización cuando se conocen.
-- **F20.** Las instrucciones del servidor piden al asistente que cite la fuente, indique periodo y unidad y no atribuya su interpretación al INE. Son las [condiciones de reutilización](https://www.ine.es/dyngs/AYU/index.htm?cid=125) del INE (CC BY 4.0).
+- **F20.** Las instrucciones del servidor piden al asistente que cite la fuente, indique periodo y unidad y no atribuya su interpretación al INE. Son las <a href="https://www.ine.es/dyngs/AYU/index.htm?cid=125" target="_blank" rel="noopener noreferrer">condiciones de reutilización</a> del INE (CC BY 4.0).
 
 ### 4.5 Errores
 
@@ -111,7 +111,7 @@ La página no puede llamar por sí sola al servidor MCP y a Claude: expondría l
 
 ## 5. Integración con la API del INE
 
-Base: `https://servicios.ine.es/wstempus/js/ES`. Documentación: [referencia](https://www.ine.es/dyngs/DAB/index.htm?cid=1100) y [datos de una tabla](https://www.ine.es/dyngs/DAB/index.htm?cid=1102).
+Base: `https://servicios.ine.es/wstempus/js/ES`. Documentación: <a href="https://www.ine.es/dyngs/DAB/index.htm?cid=1100" target="_blank" rel="noopener noreferrer">referencia</a> y <a href="https://www.ine.es/dyngs/DAB/index.htm?cid=1102" target="_blank" rel="noopener noreferrer">datos de una tabla</a>.
 
 | Necesidad | Endpoint |
 |---|---|
@@ -171,7 +171,7 @@ flowchart LR
 
 | Decisión | Motivo |
 |---|---|
-| .NET 10 y [SDK oficial de MCP para C#](https://github.com/modelcontextprotocol/csharp-sdk) | Versión con soporte prolongado; el SDK resuelve la negociación del protocolo |
+| .NET 10 y <a href="https://github.com/modelcontextprotocol/csharp-sdk" target="_blank" rel="noopener noreferrer">SDK oficial de MCP para C#</a> | Versión con soporte prolongado; el SDK resuelve la negociación del protocolo |
 | Un ejecutable con dos transportes, `stdio` por defecto | Es lo que espera un cliente local. La imagen Docker arranca en HTTP |
 | HTTP sin estado | Permite varias réplicas sin afinidad de sesión |
 | Descripciones de las herramientas en inglés; mensajes en español | Las descripciones guían al modelo; los mensajes puede leerlos una persona |

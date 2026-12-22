@@ -1,13 +1,13 @@
 # ine-mcp-dotnet
 
-[![CI](https://github.com/ai-2you/ine-mcp-dotnet/actions/workflows/ci.yml/badge.svg)](https://github.com/ai-2you/ine-mcp-dotnet/actions/workflows/ci.yml)
+<a href="https://github.com/ai-2you/ine-mcp-dotnet/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/ai-2you/ine-mcp-dotnet/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 
-Servidor [MCP](https://modelcontextprotocol.io) en .NET para consultar las estadísticas oficiales de España. Conecta un asistente (Claude, Codex, Copilot en VS Code…) con la API pública del Instituto Nacional de Estadística (INE): preguntas en lenguaje natural y recibes las cifras publicadas, con su periodo y el enlace a la tabla de origen.
+Servidor <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">MCP</a> en .NET para consultar las estadísticas oficiales de España. Conecta un asistente (Claude, Codex, Copilot en VS Code…) con la API pública del Instituto Nacional de Estadística (INE): preguntas en lenguaje natural y recibes las cifras publicadas, con su periodo y el enlace a la tabla de origen.
 
 *Unofficial .NET MCP server for Spain's National Statistics Institute (INE). Five read-only tools over the INE public API, `stdio` and Streamable HTTP, Docker image and Azure Container Apps template. Documentation is in Spanish.*
 
-> **Proyecto no oficial.** No lo ha hecho el INE, ni participa en él ni lo avala. El servidor oficial, en Python, es [es-ine/mcp](https://github.com/es-ine/mcp). Este ofrece las mismas cinco herramientas para quien trabaja con .NET y Azure.
+> **Proyecto no oficial.** No lo ha hecho el INE, ni participa en él ni lo avala. El servidor oficial, en Python, es <a href="https://github.com/es-ine/mcp" target="_blank" rel="noopener noreferrer">es-ine/mcp</a>. Este ofrece las mismas cinco herramientas para quien trabaja con .NET y Azure.
 
 **Contenido:** [Empezar](#empezar) · [Demo](#demo-un-chat-para-probarlo) · [Conectar tu cliente](#conectar-tu-cliente) · [Herramientas](#herramientas) · [Desplegar en Azure](#desplegar-en-azure) · [Configuración](#configuración) · [Límites](#límites-conocidos) · [Desarrollo](#desarrollo) · [Licencia y datos](#licencia-y-atribución-de-los-datos)
 
@@ -19,7 +19,7 @@ Servidor [MCP](https://modelcontextprotocol.io) en .NET para consultar las estad
 
 ## Empezar
 
-Necesitas el [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0). La API del INE es pública y no pide clave.
+Necesitas el <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener noreferrer">SDK de .NET 10</a>. La API del INE es pública y no pide clave.
 
 ```bash
 git clone https://github.com/ai-2you/ine-mcp-dotnet.git
@@ -60,7 +60,7 @@ Una página local con dos vistas:
 dotnet run --project demo/IneMcpDemo
 ```
 
-Abre <http://localhost:5080>. El chat necesita credenciales de la [API de Claude](https://platform.claude.com), que se factura aparte: define `ANTHROPIC_API_KEY` antes de arrancar o inicia sesión con `ant auth login`. La clave se queda en el proceso local; el navegador nunca la recibe.
+Abre <a href="http://localhost:5080" target="_blank" rel="noopener noreferrer">http://localhost:5080</a>. El chat necesita credenciales de la <a href="https://platform.claude.com" target="_blank" rel="noopener noreferrer">API de Claude</a>, que se factura aparte: define `ANTHROPIC_API_KEY` antes de arrancar o inicia sesión con `ant auth login`. La clave se queda en el proceso local; el navegador nunca la recibe.
 
 ![Vista Herramientas de la demo con la tasa de paro de los hombres en Murcia](docs/img/demo-herramientas.png)
 
@@ -150,7 +150,7 @@ La plantilla [infra/main.bicep](infra/main.bicep) lo aloja en Azure Container Ap
 | **¿Lo necesitas?** | Para uso personal, `stdio` en tu equipo es más simple y gratis. Azure compensa si lo van a usar varias personas u otras aplicaciones. |
 | **Acceso** | Los datos son públicos, pero un endpoint abierto lo puede agotar cualquiera, a tu costa y con tu cuota ante el INE. La plantilla se niega a publicarlo en Internet sin Microsoft Entra ID. |
 | **Clientes** | Entra ID no admite el registro automático de clientes que usan muchos clientes MCP para iniciar sesión solos. Aquí el cliente envía un token que obtiene Azure CLI y que caduca en torno a una hora. Los clientes que no permiten añadir cabeceras no podrán conectarse. |
-| **Coste** | Pagas las réplicas encendidas, el registro de contenedores (nivel Basic, cuota fija) y los registros de actividad. Con `minReplicas=0`, la aplicación no consume cómputo en reposo, pero la primera petición tarda más. El valor por defecto es 2, para alta disponibilidad: dos réplicas de 0,5 vCPU encendidas todo el mes suman unos 2,6 millones de vCPU-segundo, muy por encima de los 180.000 gratuitos. Calcula tu caso en la [calculadora de Azure](https://azure.microsoft.com/pricing/calculator/). |
+| **Coste** | Pagas las réplicas encendidas, el registro de contenedores (nivel Basic, cuota fija) y los registros de actividad. Con `minReplicas=0`, la aplicación no consume cómputo en reposo, pero la primera petición tarda más. El valor por defecto es 2, para alta disponibilidad: dos réplicas de 0,5 vCPU encendidas todo el mes suman unos 2,6 millones de vCPU-segundo, muy por encima de los 180.000 gratuitos. Calcula tu caso en la <a href="https://azure.microsoft.com/pricing/calculator/" target="_blank" rel="noopener noreferrer">calculadora de Azure</a>. |
 | **Escalado** | El servidor no guarda estado, así que admite varias réplicas. La caché y los límites (5 peticiones simultáneas al INE, 120 por minuto e IP) son **de cada réplica**. |
 | **Red** | Necesita salir a `servicios.ine.es` por HTTPS. Si tu red filtra la salida, permítelo. |
 | **Región** | Elige una cercana. Las preguntas no contienen datos personales salvo que alguien los escriba; el servidor no registra los textos de búsqueda. |
@@ -158,7 +158,7 @@ La plantilla [infra/main.bicep](infra/main.bicep) lo aloja en Azure Container Ap
 
 ### Paso 1. Prepara la sesión
 
-Lo más cómodo es [Azure Cloud Shell](https://shell.azure.com) en modo **Bash**: ya trae Azure CLI y Git, y no hace falta Docker. En tu equipo necesitas Azure CLI, Bash e iniciar sesión con `az login`.
+Lo más cómodo es <a href="https://shell.azure.com" target="_blank" rel="noopener noreferrer">Azure Cloud Shell</a> en modo **Bash**: ya trae Azure CLI y Git, y no hace falta Docker. En tu equipo necesitas Azure CLI, Bash e iniciar sesión con `az login`.
 
 ```bash
 git clone https://github.com/ai-2you/ine-mcp-dotnet.git && cd ine-mcp-dotnet
@@ -331,7 +331,7 @@ az ad app delete --id $APP_ID
 
 | Síntoma | Causa probable |
 |---|---|
-| `401` con token | El token ha caducado o no es para esta aplicación. Pega el token en <https://jwt.ms>: `aud` debe ser tu `APP_ID` e `iss` debe acabar en `/v2.0`. Si acaba de crearse el registro, espera unos minutos. |
+| `401` con token | El token ha caducado o no es para esta aplicación. Pega el token en <a href="https://jwt.ms" target="_blank" rel="noopener noreferrer">https://jwt.ms</a>: `aud` debe ser tu `APP_ID` e `iss` debe acabar en `/v2.0`. Si acaba de crearse el registro, espera unos minutos. |
 | `AADSTS65001` al pedir el token | Falta autorizar a Azure CLI. Pasa si el registro no se creó con `infra/entra.sh`. |
 | `403` al conectar desde una web | El origen no está permitido. Añádelo como variable `Ine__AllowedOrigins__0`; el servidor no envía cabeceras CORS, así que un cliente de navegador necesita además configurarlas en Container Apps. |
 | La primera petición tarda | Es el arranque desde cero réplicas. Usa `minReplicas=1`. |
@@ -340,7 +340,7 @@ az ad app delete --id $APP_ID
 ### Otras formas de alojarlo
 
 - **Solo para otras aplicaciones del mismo entorno:** despliega con `externalIngress=false`, sin Entra ID. No será accesible desde tu equipo ni desde la red corporativa.
-- **Solo desde la red corporativa:** hace falta un entorno de Container Apps interno, unido a tu red virtual. La plantilla no lo incluye; parte de la [guía de Microsoft](https://learn.microsoft.com/azure/container-apps/vnet-custom).
+- **Solo desde la red corporativa:** hace falta un entorno de Container Apps interno, unido a tu red virtual. La plantilla no lo incluye; parte de la <a href="https://learn.microsoft.com/azure/container-apps/vnet-custom" target="_blank" rel="noopener noreferrer">guía de Microsoft</a>.
 - **App Service:** la misma imagen funciona como contenedor en el puerto 8080. Configura tú la autenticación.
 
 ## Configuración
@@ -397,7 +397,7 @@ El diseño y sus motivos están en el [PRD](docs/PRD.md). Para colaborar, lee [C
 
 El **código** se publica con licencia [MIT](LICENSE): puedes usarlo, modificarlo y venderlo, siempre que conserves el aviso de licencia. No contiene código del servidor oficial, que tiene licencia EUPL-1.2.
 
-Los **datos** son del INE y no los cubre la MIT. Salvo que se indique otra cosa, el INE los publica con licencia CC BY 4.0. Según sus [condiciones de reutilización](https://www.ine.es/dyngs/AYU/index.htm?cid=125), si los difundes debes:
+Los **datos** son del INE y no los cubre la MIT. Salvo que se indique otra cosa, el INE los publica con licencia CC BY 4.0. Según sus <a href="https://www.ine.es/dyngs/AYU/index.htm?cid=125" target="_blank" rel="noopener noreferrer">condiciones de reutilización</a>, si los difundes debes:
 
 - citar la fuente: «Fuente: Sitio web del INE: www.ine.es» o, si los has tratado, «Elaboración propia con datos extraídos del sitio web del INE: www.ine.es»;
 - indicar la fecha de la última actualización, si consta en el original;

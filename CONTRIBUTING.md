@@ -23,6 +23,7 @@ Si tocas el cliente del INE, comprueba también la API real con `INE_LIVE_TESTS=
 - El servidor solo lee, y solo llama a la API del INE.
 - Las cifras se entregan como llegan. Nada se completa, estima ni redondea.
 - Un fallo del INE nunca se presenta como falta de datos.
-- No copies código del servidor oficial [es-ine/mcp](https://github.com/es-ine/mcp): su licencia es EUPL-1.2 y la de este proyecto, MIT.
+- En la documentación, los enlaces externos se escriben con `<a href="…" target="_blank" rel="noopener noreferrer">` para que se abran en una ventana nueva. GitHub lo ignora; otros visores lo respetan.
+- No copies código del servidor oficial <a href="https://github.com/es-ine/mcp" target="_blank" rel="noopener noreferrer">es-ine/mcp</a>: su licencia es EUPL-1.2 y la de este proyecto, MIT.
 
 Al enviar un cambio aceptas que se publique con la [licencia MIT](LICENSE).
